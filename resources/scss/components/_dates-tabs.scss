@@ -1,0 +1,46 @@
+@use '../base/variables' as *;
+@use '../base/mixins' as *;
+
+.dates-tabs {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    
+    &::-webkit-scrollbar {
+        display: none;
+    }
+    
+    &__item {
+        padding: 10px 20px;
+        background: #F2F2F5;
+        border: 1px solid #F2F2F5;
+        color: #727276;
+        font-size: 13px;
+        font-weight: 500;
+        border-radius: 100px;
+        cursor: pointer;
+        transition: $transition;
+        white-space: nowrap;
+        flex-shrink: 0;
+        
+        @include respond-to(tablet) {
+            padding: 10px 18px;
+        }
+        
+        &:hover {
+            background: #E5E5E8;
+            border-color: #E5E5E8;
+            transform: translateY(-2px);
+        }
+        
+        &--active {
+            background: $color-primary;
+            border-color: $color-primary;
+            color: $color-white;
+            font-weight: 600;
+        }
+    }
+}
+

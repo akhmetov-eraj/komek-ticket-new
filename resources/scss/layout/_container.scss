@@ -1,0 +1,48 @@
+@use '../base/variables' as *;
+@use '../base/mixins' as *;
+
+.page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    z-index: 1;
+}
+
+.main {
+    flex: 1;
+    padding: 0 0 70px;
+    position: relative;
+    z-index: 1;
+    background: transparent;
+    
+    @include respond-to(tablet) {
+        padding: 0 0 60px;
+    }
+    
+    @include respond-to(mobile) {
+        padding: 0 0 50px;
+    }
+    
+    .container {
+        background: $color-white;
+        padding: 40px 20px;
+        
+        @include respond-to(tablet) {
+            padding: 30px 20px;
+        }
+        
+        @include respond-to(mobile) {
+            padding: 20px 15px;
+        }
+    }
+}
+
+.container {
+    max-width: $container-max-width;
+    margin: 0 auto;
+    padding: 0;
+    position: relative;
+    z-index: 1;
+}
+

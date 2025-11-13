@@ -1,0 +1,47 @@
+@use 'variables' as *;
+
+@mixin respond-to($breakpoint) {
+    @if $breakpoint == mobile {
+        @media (max-width: $breakpoint-mobile) { @content; }
+    }
+    @else if $breakpoint == tablet {
+        @media (max-width: $breakpoint-tablet) { @content; }
+    }
+    @else if $breakpoint == laptop {
+        @media (max-width: $breakpoint-laptop) { @content; }
+    }
+    @else if $breakpoint == desktop {
+        @media (max-width: $breakpoint-desktop) { @content; }
+    }
+    @else if $breakpoint == large {
+        @media (max-width: $breakpoint-large) { @content; }
+    }
+}
+
+@mixin hover-lift {
+    transition: $transition;
+    &:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    }
+}
+
+@mixin card-base {
+    background: $color-bg-card;
+    border-radius: 12px;
+    border: 1px solid $color-border;
+    overflow: hidden;
+}
+
+@mixin flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@mixin flex-between {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
